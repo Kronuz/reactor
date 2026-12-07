@@ -25,6 +25,8 @@
 #pragma once
 #include "reactor_tls.h"
 
+#include <asio/buffer.hpp>
+#include <asio/compose.hpp>
 #include <asio/ip/tcp.hpp>
 #include <asio/ssl.hpp>
 #include <openssl/bio.h>

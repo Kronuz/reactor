@@ -27,6 +27,9 @@
 // `reactor_tls_stream_test [name]` runs one part; none runs all. A failed check prints "FAIL <what>".
 #include "reactor_tls_stream.h"
 
+#include <asio/io_context.hpp>
+#include <asio/write.hpp>
+
 #include <openssl/evp.h>
 #include <openssl/x509v3.h>
 
@@ -35,6 +38,7 @@
 #include <cstring>
 #include <functional>
 #include <optional>
+#include <stdexcept>
 #include <string>
 #include <thread>
 #include <utility>
