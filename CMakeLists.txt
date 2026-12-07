@@ -77,6 +77,11 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
 		add_executable(reactor_tls_test test/tls_test.cc)
 		target_link_libraries(reactor_tls_test PRIVATE reactor::tls)
 		add_test(NAME reactor_tls COMMAND reactor_tls_test)
+		# reactor::tls::Stream over loopback: a client built after connect, and pending() on an idle connection.
+		add_executable(reactor_tls_stream_test test/tls_stream_test.cc)
+		target_link_libraries(reactor_tls_stream_test PRIVATE reactor::tls)
+		add_test(NAME reactor_tls_stream COMMAND reactor_tls_stream_test)
+		set_tests_properties(reactor_tls_stream PROPERTIES TIMEOUT 30)
 	endif()
 
 	add_executable(reactor_test test/test.cc)
