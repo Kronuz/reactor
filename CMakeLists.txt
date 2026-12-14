@@ -131,6 +131,11 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
 	add_test(NAME reactor_callback_failure COMMAND reactor_callback_failure_test)
 	set_tests_properties(reactor_callback_failure PROPERTIES TIMEOUT 20)
 
+	add_executable(reactor_dual_stack_test test/dual_stack_test.cc)
+	target_link_libraries(reactor_dual_stack_test PRIVATE reactor)
+	add_test(NAME reactor_dual_stack COMMAND reactor_dual_stack_test)
+	set_tests_properties(reactor_dual_stack PROPERTIES TIMEOUT 20)
+
 	add_executable(reactor_thread_name_test test/thread_name_test.cc)
 	target_link_libraries(reactor_thread_name_test PRIVATE reactor)
 	add_test(NAME reactor_thread_name COMMAND reactor_thread_name_test)

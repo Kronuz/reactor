@@ -639,6 +639,15 @@ struct AcceptControl {
 	}
 };
 
+// Opens the acceptor for ep. A v6 wildcard is dual-stack on every OS (FreeBSD defaults IPV6_V6ONLY on).
+inline void open_acceptor(asio::ip::tcp::acceptor& acceptor, const asio::ip::tcp::endpoint& ep) {
+	acceptor.open(ep.protocol());
+#ifdef REACTOR_TEST_AFTER_OPEN
+	REACTOR_TEST_AFTER_OPEN(acceptor);
+#endif
+	if (ep.address().is_v6() && ep.address().is_unspecified()) { acceptor.set_option(asio::ip::v6_only(false)); }
+}
+
 // SO_REUSEPORT path: each reactor binds its own acceptor and the kernel load-balances.
 inline task::task<void> accept_loop(Reactor* reactor, const Session* session,
                                     unsigned short port, BindOptions bind, std::shared_ptr<AcceptControl> control, std::shared_ptr<ConnectionAdmission> admission) {
@@ -648,7 +657,7 @@ inline task::task<void> accept_loop(Reactor* reactor, const Session* session,
 	tcp::endpoint ep = bind.address.empty()
 		? tcp::endpoint(tcp::v4(), port)
 		: tcp::endpoint(asio::ip::make_address(bind.address), port);
-	acceptor.open(ep.protocol());
+	open_acceptor(acceptor, ep);
 	acceptor.set_option(tcp::acceptor::reuse_address(true));
 	if (bind.reuse_port) { acceptor.set_option(reuse_port_option(true)); }
 	acceptor.bind(ep);
@@ -688,7 +697,7 @@ inline task::task<void> shared_accept_loop(std::vector<Reactor*> reactors, const
 	tcp::endpoint ep = bind.address.empty()
 		? tcp::endpoint(tcp::v4(), port)
 		: tcp::endpoint(asio::ip::make_address(bind.address), port);
-	acceptor.open(ep.protocol());
+	open_acceptor(acceptor, ep);
 	acceptor.set_option(tcp::acceptor::reuse_address(true));
 	acceptor.bind(ep);
 	acceptor.listen(bind.backlog);

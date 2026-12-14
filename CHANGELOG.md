@@ -6,6 +6,13 @@ entries are dated.
 
 Upgrading a pin from before 2026-10-30: [the consumer upgrade note](https://github.com/Kronuz/cpp-libraries/blob/main/docs/UPGRADING-2026-10.md#reactor) lists what changes for callers, how to find affected inputs, the commits not to pin, and the speedup.
 
+## 2026-12-14
+
+### Fixed
+
+- An acceptor bound to the v6 wildcard (`BindOptions::address = "::"`) clears `IPV6_V6ONLY` on both
+  accept paths, so it accepts IPv4 and IPv6 clients on every OS; FreeBSD defaults the option on.
+
 ## 2026-11-24
 
 ### Changed

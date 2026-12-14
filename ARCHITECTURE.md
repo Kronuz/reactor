@@ -102,6 +102,11 @@ Two modes, chosen automatically in `start()`:
 The choice: `shared = !reuse_port && reactors > 1`. A single reactor, or
 `reuse_port` on Linux, takes the per-reactor acceptor path.
 
+Both paths open the acceptor through `detail::open_acceptor`: a bind to the v6 wildcard
+(`::`) clears `IPV6_V6ONLY` before bind, so it is dual-stack on every OS (IPv4 clients
+arrive as v4-mapped peers), including FreeBSD, whose default is on. A specific v6 address
+keeps the OS default.
+
 ### The idle-reactor work guard
 
 In shared-acceptor mode the acceptor lives on reactor 0, so reactors 1..N-1 have no
